@@ -25,7 +25,10 @@ spec:
       containers:
       - name: app
         image: linuxtips/config-reader-app:0.1
-        envFrom:
-        - configMapRef:
-            name: app-config
-
+        volumeMounts:
+        - name: config-volume
+          mountPath: /etc/config
+      volumes:
+      - name: config-volume
+        configMap:
+          name: app-config
